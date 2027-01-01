@@ -108,7 +108,16 @@ function calcSupplier(s, sizes, total, mailed, sides, priceUsd, addonUsd, goalUs
     const low = [...s.pfBrackets].reverse().find((b) => b.qty <= pickup);
     disc = low ? Math.round(pickSub * low.discountPct) : 0;
     const exact = s.pfBrackets.find((b) => b.qty === pickup);
-    pickShip = exact ? exact.shipBaseCents + 40 : (s.ship1 + Math.max(0, pickup - 1) * s.shipN);
+    const up = s.pfBrackets.find((b) => b.qty > pickup);
+    if (exact) {
+      pickShip = exact.shipBaseCents + 40;
+    } else if (low && up && low.qty >= 10) {
+      pickShip = Math.round(low.shipBaseCents + ((pickup - low.qty) / (up.qty - low.qty)) * (up.shipBaseCents - low.shipBaseCents)) + 40;
+    } else if (low && low.qty >= 10) {
+      pickShip = Math.round((low.shipBaseCents / low.qty) * pickup) + 40;
+    } else {
+      pickShip = s.ship1 + Math.max(0, pickup - 1) * s.shipN;
+    }
   } else if (pickup > 0) {
     pickShip = s.freeShip ? 0 : (s.ship1 + Math.max(0, pickup - 1) * s.shipN);
   }
