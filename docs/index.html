@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Club Merch Run Cost &amp; Delivery Split Calculator (2027) | BestPrintOnDemand</title>
+<style>
+  :root { --bg:#ffffff; --card:#f8faf9; --ink:#14211c; --muted:#52615b; --border:#d5e0db; --primary:#047857; --primary-soft:#e7f5ef; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.75rem; line-height:1.2; margin:0 0 8px; }
+  .lede { color:var(--muted); margin:0 0 20px; font-size:0.95rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+  .sizes { display:grid; gap:8px; grid-template-columns:repeat(6,minmax(0,1fr)); }
+  @media (max-width:560px){ .sizes { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  label { display:block; font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:4px; }
+  input, select { width:100%; height:40px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--ink); font-size:0.92rem; }
+  .compare { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin-top:12px; }
+  .box { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .box.best { border-color:var(--primary); background:var(--primary-soft); }
+  .big { font-size:1.3rem; font-weight:700; font-variant-numeric:tabular-nums; margin:4px 0; }
+  .row { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; margin-top:10px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
+  .row.ok { border-color:var(--primary); }
+  .badge { font-size:0.78rem; font-weight:600; }
+  .badge.good { color:var(--primary); }
+  .badge.bad { color:var(--warn); }
+  .btn { display:inline-block; background:var(--primary); color:#fff; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:0.88rem; }
+  .btn-alt { display:inline-block; background:#fff; color:var(--ink); border:1px solid var(--border); text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:0.88rem; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .note { font-size:0.8rem; color:var(--muted); margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Club Merch Run Cost &amp; Delivery Split Calculator</h1>
+  <p class="lede">For running clubs, college organizations, sports teams, and community groups planning a first merch run. Check mixed sizes (S to 3XL) and pickup vs individual home delivery using verified US print-on-demand prices (checked 2026-12-31).</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="garment">Garment</label><select id="garment"></select></div>
+      <div><label for="sides">Print placement</label><select id="sides"><option value="front">Front only</option><option value="front-back">Front + back</option></select></div>
+      <div><label for="price">Member price ($)</label><input id="price" type="number" step="0.5" min="1" value="18" /></div>
+      <div><label for="goal">Club proceeds goal ($)</label><input id="goal" type="number" step="10" min="0" value="150" /></div>
+    </div>
+    <div style="margin-top:14px">
+      <label>Sizes (2XL &amp; 3XL cost more per piece)</label>
+      <div class="sizes">
+        <div><label for="sS">S</label><input id="sS" type="number" min="0" value="5" /></div>
+        <div><label for="sM">M</label><input id="sM" type="number" min="0" value="10" /></div>
+        <div><label for="sL">L</label><input id="sL" type="number" min="0" value="8" /></div>
+        <div><label for="sXL">XL</label><input id="sXL" type="number" min="0" value="4" /></div>
+        <div><label for="s2XL">2XL (+)</label><input id="s2XL" type="number" min="0" value="2" /></div>
+        <div><label for="s3XL">3XL (+)</label><input id="s3XL" type="number" min="0" value="1" /></div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div><label for="mailed">Members wanting home delivery</label><input id="mailed" type="number" min="0" value="6" /></div>
+      <div><label for="addon">Extra home-mail fee ($)</label><input id="addon" type="number" step="0.5" min="0" value="0" /></div>
+      <div><label for="pay">Payment fees</label><select id="pay"><option value="0">Zelle / cash / dues (0%)</option><option value="card">Card 2.9% + $0.30</option></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Pickup vs Home Delivery Impact</strong>
+    <div id="compare" class="compare"></div>
+  </div>
+
+  <div class="card">
+    <strong>Verified US Suppliers for Your Club Run</strong>
+    <div id="rows"></div>
+    <div class="actions">
+      <a class="btn" href="https://bestprintondemand.co/club-merch-run?utm_source=github&utm_medium=tool&utm_campaign=club-merch-run" target="_blank" rel="noopener">Verify live US ZIP state tax &amp; open supplier on BestPrintOnDemand</a>
+      <a class="btn-alt" href="https://bestprintondemand.co/downloads/club-merch-run-planner.xlsx" target="_blank" rel="noopener">Download Member Roster &amp; Size Sheet (.xlsx)</a>
+    </div>
+    <p class="note">Full multi-supplier planner, Printful live US ZIP tax verifier, CustomCat PRO 60-day trial check, and free Pop-Up Store math live at <a href="https://bestprintondemand.co/club-merch-run?utm_source=github&utm_medium=tool&utm_campaign=club-merch-run" target="_blank" rel="noopener">bestprintondemand.co/club-merch-run</a>.</p>
+  </div>
+</div>
+<script>
+const CATALOG = [{"key":"gildan-classic-tee","name":"Gildan 5000 Classic Heavy T-shirt","blankModel":"Gildan 5000","defaultPrice":24,"suppliers":[{"slug":"printful","name":"Printful","front":{"S":944,"M":944,"L":944,"XL":944,"2XL":1144,"3XL":1344},"two":{"S":1539,"M":1539,"L":1539,"XL":1539,"2XL":1739,"3XL":1939},"ship1":535,"shipN":220,"freeShip":false,"pfBrackets":[{"qty":1,"discountPct":0,"shipBaseCents":495},{"qty":2,"discountPct":0,"shipBaseCents":715},{"qty":3,"discountPct":0,"shipBaseCents":935},{"qty":4,"discountPct":0,"shipBaseCents":1155},{"qty":5,"discountPct":0,"shipBaseCents":1375},{"qty":6,"discountPct":0,"shipBaseCents":1595},{"qty":7,"discountPct":0,"shipBaseCents":1815},{"qty":8,"discountPct":0,"shipBaseCents":2035},{"qty":9,"discountPct":0,"shipBaseCents":2255},{"qty":10,"discountPct":0,"shipBaseCents":1530},{"qty":25,"discountPct":0.08050847457627118,"shipBaseCents":2895},{"qty":50,"discountPct":0.18008474576271186,"shipBaseCents":4170},{"qty":100,"discountPct":0.22033898305084745,"shipBaseCents":5445},{"qty":250,"discountPct":0.2701271186440678,"shipBaseCents":12945},{"qty":500,"discountPct":0.2902542372881356,"shipBaseCents":25445}]},{"slug":"printify","name":"Printify","front":{"S":968,"M":968,"L":968,"XL":968,"2XL":1177,"3XL":1291},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":535,"shipN":214,"freeShip":false,"pfBrackets":null},{"slug":"gelato","name":"Gelato","front":{"S":959,"M":959,"L":959,"XL":959,"2XL":1119,"3XL":1319},"two":{"S":1539,"M":1539,"L":1539,"XL":1539,"2XL":1699,"3XL":1889},"ship1":539,"shipN":99,"freeShip":false,"pfBrackets":null},{"slug":"customcat","name":"CustomCat","front":{"S":958,"M":958,"L":958,"XL":958,"2XL":958,"3XL":958},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":539,"shipN":150,"freeShip":false,"pfBrackets":null},{"slug":"printkk","name":"PrintKK","front":{"S":990,"M":990,"L":990,"XL":990,"2XL":1090,"3XL":1188},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":0,"shipN":0,"freeShip":true,"pfBrackets":null}]},{"key":"unisex-tee","name":"Bella+Canvas 3001 Unisex Soft T-shirt","blankModel":"Bella+Canvas 3001","defaultPrice":26,"suppliers":[{"slug":"printful","name":"Printful","front":{"S":1192,"M":1192,"L":1192,"XL":1192,"2XL":1392,"3XL":1592},"two":{"S":1787,"M":1787,"L":1787,"XL":1787,"2XL":1987,"3XL":2187},"ship1":535,"shipN":220,"freeShip":false,"pfBrackets":[{"qty":1,"discountPct":0,"shipBaseCents":495},{"qty":2,"discountPct":0,"shipBaseCents":715},{"qty":3,"discountPct":0,"shipBaseCents":935},{"qty":4,"discountPct":0,"shipBaseCents":1155},{"qty":5,"discountPct":0,"shipBaseCents":1375},{"qty":6,"discountPct":0,"shipBaseCents":1595},{"qty":7,"discountPct":0,"shipBaseCents":1815},{"qty":8,"discountPct":0,"shipBaseCents":2035},{"qty":9,"discountPct":0,"shipBaseCents":2255},{"qty":10,"discountPct":0,"shipBaseCents":1530},{"qty":25,"discountPct":0.13003355704697986,"shipBaseCents":2895},{"qty":50,"discountPct":0.20973154362416108,"shipBaseCents":4170},{"qty":100,"discountPct":0.2701342281879195,"shipBaseCents":5445},{"qty":250,"discountPct":0.30033557046979864,"shipBaseCents":12945},{"qty":500,"discountPct":0.3196308724832215,"shipBaseCents":25445}]},{"slug":"printify","name":"Printify","front":{"S":1129,"M":1129,"L":1129,"XL":1129,"2XL":1385,"3XL":1621},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":535,"shipN":214,"freeShip":false,"pfBrackets":null},{"slug":"gelato","name":"Gelato","front":{"S":1069,"M":1069,"L":1069,"XL":1069,"2XL":1239,"3XL":1429},"two":{"S":1639,"M":1639,"L":1639,"XL":1639,"2XL":1799,"3XL":1979},"ship1":539,"shipN":99,"freeShip":false,"pfBrackets":null},{"slug":"tapstitch","name":"Tapstitch","front":{"S":948,"M":948,"L":948,"XL":948,"2XL":948,"3XL":null},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":500,"shipN":160,"freeShip":false,"pfBrackets":null},{"slug":"customcat","name":"CustomCat","front":{"S":1147,"M":1147,"L":1147,"XL":1147,"2XL":1147,"3XL":1147},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":539,"shipN":150,"freeShip":false,"pfBrackets":null}]},{"key":"heavyweight-tee","name":"Comfort Colors 1717 Heavyweight Tee","blankModel":"Comfort Colors 1717","defaultPrice":30,"suppliers":[{"slug":"printful","name":"Printful","front":{"S":1560,"M":1560,"L":1560,"XL":1560,"2XL":1760,"3XL":1960},"two":{"S":2155,"M":2155,"L":2155,"XL":2155,"2XL":2355,"3XL":2555},"ship1":535,"shipN":220,"freeShip":false,"pfBrackets":[{"qty":1,"discountPct":0,"shipBaseCents":495},{"qty":2,"discountPct":0,"shipBaseCents":715},{"qty":3,"discountPct":0,"shipBaseCents":935},{"qty":4,"discountPct":0,"shipBaseCents":1155},{"qty":5,"discountPct":0,"shipBaseCents":1375},{"qty":6,"discountPct":0,"shipBaseCents":1595},{"qty":7,"discountPct":0,"shipBaseCents":1815},{"qty":8,"discountPct":0,"shipBaseCents":2035},{"qty":9,"discountPct":0,"shipBaseCents":2255},{"qty":10,"discountPct":0,"shipBaseCents":1530},{"qty":25,"discountPct":0.05,"shipBaseCents":2895},{"qty":50,"discountPct":0.06987179487179487,"shipBaseCents":4170},{"qty":100,"discountPct":0.11025641025641025,"shipBaseCents":5445},{"qty":250,"discountPct":0.13974358974358975,"shipBaseCents":12945},{"qty":500,"discountPct":0.13974358974358975,"shipBaseCents":25445}]},{"slug":"printify","name":"Printify","front":{"S":1265,"M":1265,"L":1265,"XL":1265,"2XL":1389,"3XL":1603},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":535,"shipN":214,"freeShip":false,"pfBrackets":null},{"slug":"gelato","name":"Gelato","front":{"S":1539,"M":1539,"L":1539,"XL":1539,"2XL":1739,"3XL":1919},"two":{"S":2089,"M":2089,"L":2089,"XL":2089,"2XL":2289,"3XL":2479},"ship1":539,"shipN":99,"freeShip":false,"pfBrackets":null},{"slug":"tapstitch","name":"Tapstitch","front":{"S":1248,"M":1248,"L":1248,"XL":1248,"2XL":1248,"3XL":null},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":500,"shipN":160,"freeShip":false,"pfBrackets":null},{"slug":"customcat","name":"CustomCat","front":{"S":1439,"M":1439,"L":1439,"XL":1439,"2XL":1439,"3XL":1439},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":539,"shipN":150,"freeShip":false,"pfBrackets":null}]},{"key":"softstyle-tee","name":"Gildan 64000 Softstyle T-shirt","blankModel":"Gildan 64000","defaultPrice":24,"suppliers":[{"slug":"printful","name":"Printful","front":{"S":963,"M":963,"L":963,"XL":963,"2XL":1163,"3XL":1363},"two":{"S":1558,"M":1558,"L":1558,"XL":1558,"2XL":1758,"3XL":1958},"ship1":535,"shipN":220,"freeShip":false,"pfBrackets":[{"qty":1,"discountPct":0,"shipBaseCents":495},{"qty":2,"discountPct":0,"shipBaseCents":715},{"qty":3,"discountPct":0,"shipBaseCents":935},{"qty":4,"discountPct":0,"shipBaseCents":1155},{"qty":5,"discountPct":0,"shipBaseCents":1375},{"qty":6,"discountPct":0,"shipBaseCents":1595},{"qty":7,"discountPct":0,"shipBaseCents":1815},{"qty":8,"discountPct":0,"shipBaseCents":2035},{"qty":9,"discountPct":0,"shipBaseCents":2255},{"qty":10,"discountPct":0,"shipBaseCents":1530},{"qty":25,"discountPct":0.030114226375908618,"shipBaseCents":2895},{"qty":50,"discountPct":0.04984423676012461,"shipBaseCents":4170},{"qty":100,"discountPct":0.09034267912772585,"shipBaseCents":5445},{"qty":250,"discountPct":0.11007268951194185,"shipBaseCents":12945},{"qty":500,"discountPct":0.14018691588785046,"shipBaseCents":25445}]},{"slug":"printify","name":"Printify","front":{"S":931,"M":931,"L":931,"XL":931,"2XL":1159,"3XL":1292},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":579,"shipN":214,"freeShip":false,"pfBrackets":null},{"slug":"gelato","name":"Gelato","front":{"S":1009,"M":1009,"L":1009,"XL":1009,"2XL":1169,"3XL":1299},"two":{"S":1619,"M":1619,"L":1619,"XL":1619,"2XL":1759,"3XL":1849},"ship1":539,"shipN":99,"freeShip":false,"pfBrackets":null},{"slug":"customcat","name":"CustomCat","front":{"S":985,"M":985,"L":985,"XL":985,"2XL":985,"3XL":985},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":539,"shipN":150,"freeShip":false,"pfBrackets":null}]},{"key":"pullover-hoodie","name":"Gildan 18500 Pullover Hoodie","blankModel":"Gildan 18500","defaultPrice":42,"suppliers":[{"slug":"printful","name":"Printful","front":{"S":2263,"M":2263,"L":2263,"XL":2263,"2XL":2463,"3XL":2663},"two":{"S":2858,"M":2858,"L":2858,"XL":2858,"2XL":3058,"3XL":3258},"ship1":919,"shipN":250,"freeShip":false,"pfBrackets":[{"qty":1,"discountPct":0,"shipBaseCents":879},{"qty":2,"discountPct":0,"shipBaseCents":1129},{"qty":3,"discountPct":0,"shipBaseCents":1379},{"qty":4,"discountPct":0,"shipBaseCents":1629},{"qty":5,"discountPct":0,"shipBaseCents":1879},{"qty":6,"discountPct":0,"shipBaseCents":2129},{"qty":7,"discountPct":0,"shipBaseCents":2379},{"qty":8,"discountPct":0,"shipBaseCents":2629},{"qty":9,"discountPct":0,"shipBaseCents":2879},{"qty":10,"discountPct":0,"shipBaseCents":3129},{"qty":25,"discountPct":0.0901458241272647,"shipBaseCents":4479},{"qty":50,"discountPct":0.15996464869642069,"shipBaseCents":7249},{"qty":100,"discountPct":0.22978347326557666,"shipBaseCents":12758},{"qty":250,"discountPct":0.3398144056562086,"shipBaseCents":30762},{"qty":500,"discountPct":0.3800265134776845,"shipBaseCents":60752}]},{"slug":"printify","name":"Printify","front":{"S":1986,"M":1986,"L":1986,"XL":1986,"2XL":2207,"3XL":2431},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":919,"shipN":368,"freeShip":false,"pfBrackets":null},{"slug":"gelato","name":"Gelato","front":{"S":2159,"M":2159,"L":2159,"XL":2159,"2XL":2379,"3XL":2509},"two":{"S":2789,"M":2789,"L":2789,"XL":2789,"2XL":3009,"3XL":3119},"ship1":779,"shipN":229,"freeShip":false,"pfBrackets":null},{"slug":"tapstitch","name":"Tapstitch","front":{"S":2048,"M":2048,"L":2048,"XL":2048,"2XL":2048,"3XL":null},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":933,"shipN":651,"freeShip":false,"pfBrackets":null},{"slug":"customcat","name":"CustomCat","front":{"S":2199,"M":2199,"L":2199,"XL":2199,"2XL":2199,"3XL":2199},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":839,"shipN":250,"freeShip":false,"pfBrackets":null},{"slug":"printkk","name":"PrintKK","front":{"S":1990,"M":1990,"L":1990,"XL":1990,"2XL":1990,"3XL":null},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":0,"shipN":0,"freeShip":true,"pfBrackets":null}]},{"key":"crewneck-sweatshirt","name":"Gildan 18000 Crewneck Sweatshirt","blankModel":"Gildan 18000","defaultPrice":36,"suppliers":[{"slug":"printful","name":"Printful","front":{"S":1917,"M":1917,"L":1917,"XL":1917,"2XL":2117,"3XL":2317},"two":{"S":2512,"M":2512,"L":2512,"XL":2512,"2XL":2712,"3XL":2912},"ship1":919,"shipN":250,"freeShip":false,"pfBrackets":[{"qty":1,"discountPct":0,"shipBaseCents":879},{"qty":2,"discountPct":0,"shipBaseCents":1129},{"qty":3,"discountPct":0,"shipBaseCents":1379},{"qty":4,"discountPct":0,"shipBaseCents":1629},{"qty":5,"discountPct":0,"shipBaseCents":1879},{"qty":6,"discountPct":0,"shipBaseCents":2129},{"qty":7,"discountPct":0,"shipBaseCents":2379},{"qty":8,"discountPct":0,"shipBaseCents":2629},{"qty":9,"discountPct":0,"shipBaseCents":2879},{"qty":10,"discountPct":0,"shipBaseCents":3129},{"qty":25,"discountPct":0.07981220657276995,"shipBaseCents":4479},{"qty":50,"discountPct":0.16014606155451225,"shipBaseCents":7249},{"qty":100,"discountPct":0.2300469483568075,"shipBaseCents":12760},{"qty":250,"discountPct":0.31977047470005215,"shipBaseCents":30758},{"qty":500,"discountPct":0.3797600417318727,"shipBaseCents":60759}]},{"slug":"printify","name":"Printify","front":{"S":1787,"M":1787,"L":1787,"XL":1787,"2XL":2063,"3XL":2215},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":919,"shipN":368,"freeShip":false,"pfBrackets":null},{"slug":"gelato","name":"Gelato","front":{"S":1647,"M":1647,"L":1647,"XL":1647,"2XL":1793,"3XL":1972},"two":{"S":2225,"M":2225,"L":2225,"XL":2225,"2XL":2354,"3XL":2533},"ship1":779,"shipN":229,"freeShip":false,"pfBrackets":null},{"slug":"tapstitch","name":"Tapstitch","front":{"S":2006,"M":2006,"L":2006,"XL":2006,"2XL":2006,"3XL":null},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":837,"shipN":562,"freeShip":false,"pfBrackets":null},{"slug":"customcat","name":"CustomCat","front":{"S":1774,"M":1774,"L":1774,"XL":1774,"2XL":1774,"3XL":1774},"two":{"S":null,"M":null,"L":null,"XL":null,"2XL":null,"3XL":null},"ship1":839,"shipN":250,"freeShip":false,"pfBrackets":null}]}];
+const SIZES = ["S","M","L","XL","2XL","3XL"];
+const $ = (id) => document.getElementById(id);
+const usd = (c) => "$" + (c / 100).toFixed(2);
+const signed = (c) => (c < 0 ? "-$" + (-c / 100).toFixed(2) : "+$" + (c / 100).toFixed(2));
+
+CATALOG.forEach((g) => {
+  const o = document.createElement("option");
+  o.value = g.key; o.textContent = g.name;
+  $("garment").appendChild(o);
+});
+$("garment").addEventListener("change", () => {
+  const g = CATALOG.find((x) => x.key === $("garment").value);
+  if (g) $("price").value = g.defaultPrice;
+  render();
+});
+
+function calcSupplier(s, sizes, total, mailed, sides, priceUsd, addonUsd, goalUsd, card) {
+  const map = sides === "front-back" ? s.two : s.front;
+  const missing = SIZES.filter((sz) => sizes[sz] > 0 && map[sz] == null);
+  if (total <= 0 || missing.length) return null;
+  const pickup = total - mailed;
+  let sub = 0;
+  for (const sz of SIZES) sub += sizes[sz] * map[sz];
+  let disc = 0, pickShip = 0, mailShip = 0;
+  if (s.slug === "printful" && s.pfBrackets && pickup > 0) {
+    const pickSub = Math.round((sub / total) * pickup);
+    const low = [...s.pfBrackets].reverse().find((b) => b.qty <= pickup);
+    disc = low ? Math.round(pickSub * low.discountPct) : 0;
+    const exact = s.pfBrackets.find((b) => b.qty === pickup);
+    pickShip = exact ? exact.shipBaseCents + 40 : (s.ship1 + Math.max(0, pickup - 1) * s.shipN);
+  } else if (pickup > 0) {
+    pickShip = s.freeShip ? 0 : (s.ship1 + Math.max(0, pickup - 1) * s.shipN);
+  }
+  if (mailed > 0) mailShip = s.freeShip ? 0 : (mailed * s.ship1);
+  const collected = Math.round(total * priceUsd * 100 + mailed * addonUsd * 100);
+  const fees = card ? Math.round(collected * 0.029) + total * 30 : 0;
+  const cost = sub - disc + pickShip + mailShip + fees;
+  const net = collected - cost;
+  const goalCents = Math.round(goalUsd * 100);
+  const minP = card ? Math.ceil((Math.ceil((cost - fees + goalCents + total * 30) / 0.971) - Math.round(mailed * addonUsd * 100)) / total)
+                    : Math.ceil((cost + goalCents - Math.round(mailed * addonUsd * 100)) / total);
+  return { name: s.name, cost, net, feasible: net >= goalCents, minP: Math.max(0, minP), disc, pickShip, mailShip };
+}
+
+function bestFor(g, sizes, total, mailed, sides, priceUsd, addonUsd, goalUsd, card) {
+  return g.suppliers.map((s) => calcSupplier(s, sizes, total, mailed, sides, priceUsd, addonUsd, goalUsd, card))
+    .filter(Boolean).sort((a, b) => b.net - a.net)[0] || null;
+}
+
+function render() {
+  const g = CATALOG.find((x) => x.key === $("garment").value) || CATALOG[0];
+  const sizes = { S: +$("sS").value||0, M: +$("sM").value||0, L: +$("sL").value||0, XL: +$("sXL").value||0, "2XL": +$("s2XL").value||0, "3XL": +$("s3XL").value||0 };
+  const total = SIZES.reduce((a, sz) => a + sizes[sz], 0);
+  const mailed = Math.min(total, Math.max(0, +$("mailed").value || 0));
+  const sides = $("sides").value;
+  const priceUsd = Math.max(0, +$("price").value || 0);
+  const addonUsd = Math.max(0, +$("addon").value || 0);
+  const goalUsd = Math.max(0, +$("goal").value || 0);
+  const card = $("pay").value === "card";
+
+  const modes = [
+    ["All pickup (" + total + " in 1 box)", bestFor(g, sizes, total, 0, sides, priceUsd, 0, goalUsd, card), mailed === 0],
+    ["Your split (" + (total - mailed) + " pickup / " + mailed + " mailed)", bestFor(g, sizes, total, mailed, sides, priceUsd, addonUsd, goalUsd, card), mailed > 0 && mailed < total],
+    ["All home mail (" + total + " parcels)", bestFor(g, sizes, total, total, sides, priceUsd, addonUsd, goalUsd, card), total > 0 && mailed === total],
+  ];
+  $("compare").innerHTML = modes.map(([lbl, b, on]) => b ? `<div class="box ${on ? "best" : ""}"><div style="font-size:0.78rem;color:var(--muted)">${lbl}</div><div class="big">${signed(b.net)}</div><div style="font-size:0.8rem;color:var(--muted)">Best: ${b.name} (${usd(b.cost)} total)</div></div>` : "").join("");
+
+  const list = g.suppliers.map((s) => calcSupplier(s, sizes, total, mailed, sides, priceUsd, addonUsd, goalUsd, card)).filter(Boolean).sort((a, b) => b.net - a.net);
+  $("rows").innerHTML = list.map((r) => `<div class="row ${r.feasible ? "ok" : ""}"><div><strong>${r.name}</strong><div class="badge ${r.feasible ? "good" : "bad"}">${r.feasible ? "Meets $" + goalUsd + " goal" : "Short of goal - need " + usd(r.minP) + "/member"}</div><div style="font-size:0.78rem;color:var(--muted)">Pickup ship: ${usd(r.pickShip)} · Home mail ship: ${usd(r.mailShip)}${r.disc ? " · Bulk disc: -" + usd(r.disc) : ""}</div></div><div style="text-align:right"><div class="big" style="font-size:1.1rem">${signed(r.net)}</div><div style="font-size:0.78rem;color:var(--muted)">${usd(r.cost)} total (${usd(Math.round(r.cost/total))}/pc)</div></div></div>`).join("");
+}
+
+["sides","price","goal","sS","sM","sL","sXL","s2XL","s3XL","mailed","addon","pay"].forEach((id) => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
